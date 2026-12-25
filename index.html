@@ -8,7 +8,7 @@
 *{box-sizing:border-box;word-break:keep-all}html,body{height:100%;margin:0;overflow:hidden;background:#4b3324;color:var(--ink);font:26px/1.4 Binggrae,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 button,input{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0}button{cursor:pointer;-webkit-tap-highlight-color:transparent}:focus-visible{outline:5px solid #f0b93a;outline-offset:3px}
 img{display:block;pointer-events:none;-webkit-user-drag:none}[hidden]{display:none!important}
-#S{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#S{position:fixed;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 #bg{position:absolute;inset:0;width:1280px;height:800px}
 .a{position:absolute}.t{font-family:Uiyeun,Binggrae,sans-serif;line-height:1.02}
 .p{background:var(--paper);border:3px solid var(--ink);border-radius:255px 14px 225px 12px/12px 225px 14px 255px;box-shadow:6px 8px 0 #2e1f1244}
@@ -316,7 +316,7 @@ function who(){run=null;hud(false);P.replaceChildren();setBg('map');const b=dlg(
  const ft=E('div','row',b,{alignItems:'center'});E('span','',ft,{fontSize:20,color:'#73543a'},'진짜 이름 대신 별명을 써요. 별은 이 기기에만 저장돼요.');if(db.cats.length){const x=E('button','',ft,{textDecoration:'underline',fontSize:20,minHeight:44,padding:'0 10px'},'탐정 지우기');x.onclick=()=>{del=!del;x.textContent=del?'그만 지우기':'탐정 지우기';draw()}}}
 function pause(){if(!run||run.done)return;if(O.children.length)return;run.pause=true;const b=dlg(700);b.style.textAlign='center';E('h2','',b,{},'잠깐 쉬는 중');E('p','',b,{},'물 한 모금, 어깨 쭉! 시간은 멈춰 있어.');const w=E('div','row',b);const x=E('button','b',w,{},'지도로');x.onclick=map;const y=E('button','b r',w,{},'이어서 하기');y.onclick=()=>{O.replaceChildren();run.pause=false}}
 $('pz').onclick=pause;$('ex').onclick=pause;const sl=()=>{$('snd').textContent=sound?'소리 켬':'소리 끔';$('snd').setAttribute('aria-pressed',sound)};$('snd').onclick=()=>{sound=!sound;sl()};sl();
-function fit(){const w=innerWidth,h=innerHeight;S=Math.min(w/1280,h/800);$('S').style.transform=`translate(${(w-1280*S)/2}px,${(h-800*S)/2}px) scale(${S})`;$('turn').hidden=!(h>w&&w<700)}addEventListener('resize',fit);fit();
+function fit(){const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;S=Math.min(w/1280,h/800);$('S').style.transform=`translate(${(w-1280*S)/2}px,${(h-800*S)/2}px) scale(${S})`;$('turn').hidden=!(h>w&&w<700)}addEventListener('resize',fit);fit();
 ['room','dresser','drawer','desk','closet','shelf','attic','book'].forEach(n=>{new Image().src=`img/bg-${n}.webp`});
 who();
 }
