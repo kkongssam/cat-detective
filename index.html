@@ -301,21 +301,21 @@ function patrol(){O.replaceChildren();P.replaceChildren();helpFn=null;const d=me
  function tap(){if(run!==r||r.pause||r.done||!cur||hit)return;hit=true;const c=cur;if(q[n]){oops();c.classList.remove('pop');c.classList.add('sh');say(pick(['앗, 뼈였네! 괜찮아. 다음 뼈에서 멈춰 보자.','손이 먼저 나갔네. 천천히 다시!']));t=Math.min(t,500);return}
   got++;blip(784,.12);c.style.zIndex=46;c.style.transition='all .32s ease-in';c.style.left='50px';c.style.top='640px';c.style.scale='.3';cur=null;ph='off';t=off+200;setTimeout(()=>{c.remove();if(run!==r||r.done)return;const m=$('cat').firstChild;m.src='img/happy.webp';hearts(80,610,1);clearTimeout(happy.t);happy.t=setTimeout(()=>{m.src='img/det.webp'},600)},330);if(got%5===1)say(pick(['냠냠!','맛있다! 또 잡아 줘.','생선이다!']))}
  let last=performance.now();(function loop(now){if(run!==r||r.done)return;const dt=Math.min(100,now-last);last=now;if(!r.pause&&!document.hidden){t-=dt;if(t<=0)ph==='on'?vanish():appear()}requestAnimationFrame(loop)})(last)}
-function patrolEnd(h,got){me.pat=1;save();ta();hud(false);P.replaceChildren();setBg('book');pic('happy',P,{position:'absolute',left:'215px',top:'150px',width:'300px'});hearts(360,330,8);const c={left:110,width:512,textAlign:'center'};E('div','t a',P,{...c,top:488,fontSize:64},'순찰 끝! 고마워');E('div','a',P,{...c,top:562,fontSize:25,color:'#73543a'},`생선 ${got}마리를 배부르게 먹었어.`);
+function patrolEnd(h,got){ta();hud(false);P.replaceChildren();setBg('book');pic('happy',P,{position:'absolute',left:'215px',top:'150px',width:'300px'});hearts(360,330,8);const c={left:110,width:512,textAlign:'center'};E('div','t a',P,{...c,top:488,fontSize:64},'순찰 끝! 고마워');E('div','a',P,{...c,top:562,fontSize:25,color:'#73543a'},`생선 ${got}마리를 배부르게 먹었어.`);
  E('div','t a',P,{left:690,top:116,fontSize:60},'오늘의 순찰 수첩');pic('bone',P,{position:'absolute',left:'690px',top:'190px',width:'100px'});E('div','a',P,{left:800,top:212,fontSize:26},h?`뼈가 나왔을 때 참기 성공 ${h}번!`:'뼈가 정말 헷갈렸지?');E('div','a',P,{left:800,top:250,fontSize:21,color:'#73543a'},h?'손이 나가려다 멈춘 것도 성공이야':'다음에는 속으로 "멈춰!" 하고 말해 보자');
  const b=E('div','a p',P,{left:686,top:296,width:460,padding:'14px 22px 16px',background:'#fbdf9d'}),tt=E('div','',b,{fontSize:27,marginBottom:10},'참을 때 어떤 방법을 썼어?'),w=E('div','',b,{display:'flex',flexWrap:'wrap',gap:10}),m=E('div','',b,{fontSize:21,lineHeight:1.35,marginTop:10,minHeight:56,color:'#73543a'},'하나를 골라 봐. 정답은 없어!');
  ['속으로 "멈춰!"','손 내려놓기','천천히 숨쉬기','눈으로 한 번 더 확인','나만의 방법'].forEach((x,i)=>{const e=E('button','',w,{border:'3px solid #4a3626',borderRadius:14,background:'#fffaf0',padding:'7px 14px',fontSize:22,minHeight:50},x);e.onclick=()=>{tick();[...w.children].forEach(o=>{o.style.background=o===e?'#f3c659':'#fffaf0';o.setAttribute('aria-pressed',o===e)});m.textContent=i===4?'어떤 방법이야? 옆 사람에게 말해 줄래?':'좋은 방법이야! 말이나 손이 먼저 나가려고 할 때도 써 봐.'}});
  const z=E('div','a row',P,{left:680,top:640,width:470});[['한 번 더',patrol],ready()?['엔딩 보기',ending]:['지도',map]].forEach(([x,f],i)=>{const e=E('button','b'+(i?' r':''),z,{minWidth:160},x);e.onclick=f})}
-/* 엔딩: 별 21개 + 생선 순찰까지 끝내면 */
-const ready=()=>me&&total(me)===21&&!!me.pat;
+/* 엔딩: 여섯 사건의 별 18개를 모으면 */
+const ready=()=>me&&[0,1,2,3,4,5].every(i=>bits(me.s[i]||0)===3);
 function ending(){hush();run=null;helpFn=null;hud(false);O.replaceChildren();P.replaceChildren();setBg('patrol');ta();
  const L=['리코더 찾아 줘서 고마워! 음악 시간에 신나게 불었어.','도서관 책을 제날짜에 돌려줬어. 정말 고마워!','양말 두 짝이 다시 만났어. 고마워!','이제 아침에 가방을 안 찾아도 돼. 고마워!','옷이 한눈에 보여서 골라 입기 쉬워졌어. 고마워!','이름표 덕분에 열쇠를 바로 찾아. 고마워!'];
- E('div','t a',P,{left:0,width:1280,top:36,textAlign:'center',fontSize:66,color:'#ffe08a'},'모든 사건 해결!');
+ E('div','t a',P,{left:0,width:1280,top:36,textAlign:'center',fontSize:66,color:'#ffe08a'},'여섯 사건 해결!');
  const det=pic('det',P,{position:'absolute',left:110,top:150,width:290});
  const bub=E('div','a p',P,{left:440,top:190,width:730,padding:'22px 32px 26px'}),nm=E('div','',bub,{fontSize:25,color:'#a94c37'}),tx=E('div','t',bub,{fontSize:40,lineHeight:1.4,minHeight:112});
  const nx=E('button','b r',P,{right:60,top:400,minWidth:200,fontSize:30,position:'absolute'},'다음');let k=0;
  function cat(i){const e=pic(C[i].cat,P,{position:'absolute',left:70+i*194,top:512,width:170});e.classList.add('pop');setTimeout(()=>e.classList.add('hop'),380)}
- function step(){if(k<6){nm.textContent=`${C[k].who}`;tx.textContent=L[k];cat(k);hearts(155+k*194,540,4);blip(520+k*60,.14);k++}else if(k===6){k++;nm.textContent='탐정고양이';tx.textContent=`나야말로 고마워! ${me.n} 탐정과 함께라서 모든 사건을 풀 수 있었어.`;det.classList.add('hop');hearts(640,420,14);ta();
+ function step(){if(k<6){nm.textContent=`${C[k].who}`;tx.textContent=L[k];cat(k);hearts(155+k*194,540,4);blip(520+k*60,.14);k++}else if(k===6){k++;nm.textContent='탐정고양이';tx.textContent=`나야말로 고마워! ${me.n} 탐정과 함께라서 여섯 사건을 모두 풀 수 있었어.`;det.classList.add('hop');hearts(640,420,14);ta();
    nx.remove();const w=E('div','a row',P,{left:440,top:400,width:730,gap:14});[['처음부터 다시 보기',ending],['지도',map]].forEach(([t,f],i)=>{const e=E('button','b'+(i?' r':''),w,{minWidth:220},t);e.onclick=()=>{tick();f()}})}}
  nx.onclick=step;step()}
 const dlg=(w=900)=>{O.replaceChildren();const m=E('div','dim',O),b=E('div','p big',m,{width:w});return b};
