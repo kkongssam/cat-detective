@@ -54,7 +54,9 @@ const $=i=>document.getElementById(i),P=$('P'),O=$('O'),R=Math.random,pick=a=>a[
 const J=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const E=(tag,cls,par,css={},txt)=>{const e=document.createElement(tag);e.className=cls;for(const k in css)e.style[k]=typeof css[k]==='number'&&!/zIndex|opacity|lineHeight/.test(k)?css[k]+'px':css[k];if(txt!=null)e.textContent=txt;par?.append(e);return e};
 const pic=(n,par,css)=>{const i=E('img','',par,css);i.src=`img/${n}.webp`;i.alt='';i.draggable=false;return i};
-const NAME={sockr:'빨간 양말',sockg:'초록 양말',tee:'줄무늬 티셔츠',teey:'노란 티셔츠',pants:'바지',towel:'수건',bk1:'동화책',bk2:'만화책',bk3:'과학책',bk4:'위인전',bk5:'그림책',robot:'로봇',car:'자동차',bear:'곰 인형',block:'블록',pencil:'연필',cpen:'색연필',crayon:'크레파스',scissors:'가위',glue:'딱풀',tape:'테이프',ruler:'자',snack:'과자 봉지',tissue:'쓴 휴지',banana:'바나나 껍질',milk:'빈 우유갑',paper:'찢어진 종이',bag:'책가방',books:'책 묶음',cap:'모자',ball:'공',case:'여행 가방',box1:'장식 상자',box2:'블록 상자',quilt:'겨울 이불',bottle:'물병',plant:'화분',phones:'헤드폰'};
+const NAME={sockr:'빨간 양말',sockg:'초록 양말',tee:'줄무늬 티셔츠',teey:'노란 티셔츠',pants:'바지',towel:'수건',bk1:'동화책',bk2:'만화책',bk3:'과학책',bk4:'위인전',bk5:'그림책',robot:'로봇',car:'자동차',bear:'곰 인형',block:'블록',pencil:'연필',cpen:'색연필',crayon:'크레파스',scissors:'가위',glue:'딱풀',tape:'테이프',ruler:'자',snack:'과자 봉지',tissue:'쓴 휴지',banana:'바나나 껍질',milk:'빈 우유갑',paper:'찢어진 종이',bag:'책가방',books:'책 묶음',cap:'모자',ball:'공',case:'여행 가방',box1:'장식 상자',box2:'블록 상자',quilt:'겨울 이불',bottle:'물병',plant:'화분',phones:'헤드폰',scarf:'목도리',mitten:'장갑',beanie:'털모자',swimring:'수영 튜브',sunhat:'밀짚모자',hanbok:'한복',mat:'돗자리',jacket:'겉옷',pajama:'잠옷',shoebag:'신발주머니',dumbbell:'아령',toolbox:'공구함',boardgame:'보드게임 묶음',album:'사진 앨범',piggy:'저금통',skate:'인라인스케이트',toybox:'장난감 상자',water:'생수 묶음'};
+/* 돌아가며 뽑기: 안 나온 것부터 */
+const rot=(key,pool,n)=>{let st={};try{st=JSON.parse(localStorage.getItem('cat-detective-rot'))||{}}catch(e){}let q=(st[key]||[]).filter(x=>pool.includes(x));const out=[];while(out.length<Math.min(n,pool.length)){if(!q.length)q=shuf(pool.filter(x=>!out.includes(x)));out.push(q.shift())}st[key]=q;try{localStorage.setItem('cat-detective-rot',JSON.stringify(st))}catch(e){}return out};
 /* 소리 */
 let sound=true,ac;const blip=(f,d=.12,t=0)=>{if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.13,s);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}};
 const good=()=>{blip(587);blip(784,.18,.09)},oops=()=>blip(247,.18),ta=()=>[523,659,784,1047].forEach((f,i)=>blip(f,.28,i*.12)),tick=()=>blip(440,.06);
@@ -109,7 +111,7 @@ function takeOut(d,done){
  setBg('dresser');say('욕심내지 말고 한 곳만! 서랍 하나를 톡 골라 줘.');const zs=[0,1,2].map(i=>{const z=E('button','zone',P,{left:404,top:240+i*138,width:472,height:122});z.setAttribute('aria-label',i+1+'번째 서랍');z.onclick=()=>{tick();open()};return z});
  setHelp(()=>{glow(...zs);say('어느 서랍이든 좋아. 딱 하나만 골라!')});
  function open(){P.replaceChildren();setBg('drawer');say('톡톡 쳐서 몽땅 꺼내자!');
-  const n=[9,13,18][d],list=['recorder',...shuf(Object.keys(NAME).filter(k=>!['case','quilt','box1','box2','bag','books','plant'].includes(k))).slice(0,n-1)];let left=n;
+  const n=[9,13,18][d],list=['recorder',...rot('drawer','sockr sockg tee teey pants towel mitten beanie scarf cap bk1 bk2 bk4 bk5 robot car bear block ball pencil cpen crayon scissors glue tape ruler phones bottle snack tissue banana milk paper'.split(' '),n-1)];let left=n;
   const all=list.map((k,i)=>{const e=item(k,i?120+R()*370:290,i?165+R()*290:300,128,P,{rotate:(R()*50-25|0)+'deg',zIndex:i+1});let need=i&&i%(5-d)===0?3:1;if(need>1)e.dataset.t=1;
    e.addEventListener('pointerdown',v=>{v.preventDefault();hit()});e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();hit()}};
    function hit(){if(e.dataset.o||run.over)return;if(--need>0){tick();e.classList.remove('sh');void e.offsetWidth;e.classList.add('sh');say('꽉 끼었네! 한 번 더 톡!');return}
@@ -125,7 +127,8 @@ function takeOut(d,done){
 /* 2. 비우기 */
 const K=[['bag','책가방','매일 메고 다녀.','k'],['bottle','물병','날마다 물을 담아 가.','k'],['pencil','연필','지금도 잘 써져.','k'],['bk1','동화책','요즘 읽고 있는 책이야.','k'],['bear','곰 인형','밤마다 꼭 안고 자.','k'],['cap','모자','어제도 쓰고 나갔어.','k'],['glue','딱풀','아직 많이 남았어.','k'],
 ['robot','로봇','팔이 빠졌는데 고칠 수가 없대.','s'],['sockg','초록 양말','구멍이 나서 발가락이 쏙 나와.','s'],['milk','빈 우유갑','다 마셨어.','s'],['snack','과자 봉지','속이 텅 비었어.','s'],['pants','바지','너무 작아져서 안 들어가.','s'],['tape','테이프','다 써서 심만 남았어.','s'],['paper','찢어진 종이','글씨를 알아볼 수 없어.','s'],['ball','공','바람이 자꾸 새서 못 써.','s'],['banana','바나나 껍질','냄새가 나기 시작했어.','s'],
-['teey','노란 티셔츠','새 옷인데 한 번도 안 입었어.','x'],['car','자동차','가끔 생각나면 굴려 봐.','x'],['bk4','위인전','한 번 읽고 안 펼쳤어.','x'],['crayon','크레파스','색이 세 개만 남았어.','x']];
+['teey','노란 티셔츠','새 옷인데 한 번도 안 입었어.','x'],['car','자동차','가끔 생각나면 굴려 봐.','x'],['bk4','위인전','한 번 읽고 안 펼쳤어.','x'],['crayon','크레파스','색이 세 개만 남았어.','x'],
+['pajama','잠옷','밤마다 입고 자.','k'],['shoebag','신발주머니','학교에 날마다 들고 가.','k'],['towel','수건','씻을 때마다 써.','k'],['mitten','장갑','한 짝을 잃어버렸어.','s'],['tissue','쓴 휴지','코를 풀었어.','s'],['swimring','수영 튜브','구멍이 나서 바람이 빠져.','s'],['boardgame','보드게임 묶음','요즘은 거의 안 해.','x'],['skate','인라인스케이트','작년에 타고 안 탔어.','x'],['block','블록','가끔 꺼내서 놀아.','x']];
 function purge(d,done,n){
  const fin=!!n;setBg(fin?'attic':'desk');n=n||[8,11,15][d];const mx=[0,2,4][d],by=t=>shuf(K.filter(k=>k[3]===t)),core=n-mx-(fin?0:2);
  let deck=shuf([...by('k').slice(0,Math.floor(core/2)),...by('s').slice(0,Math.ceil(core/2)),...by('x').slice(0,mx)]);if(!fin){deck.splice(2+R()*3|0,0,['scarf','낡은 목도리','할머니가 떠 주셨어. 작아서 못 매지만 소중해.','m']);deck.splice(deck.length-2,0,['libbook','도서관 책','빌려 온 책이야. 오늘까지 돌려줘야 해!','l'])}
@@ -147,11 +150,11 @@ function purge(d,done,n){
  setHelp(()=>{if(!cur)return;const t=deck[0][3];say(t==='k'?'지금도 쓰고 있어? 그럼 남기기!':t==='s'?'고장 났거나 다 썼어? 그럼 보내기!':t==='l'?'돌려줘야 하는 책은 보내기!':t==='m'?'소중한 추억이라면 고민 상자에 둬도 좋아.':'둘 다 괜찮아. 네 마음이 정답!');glow(btn[t==='k'?0:t==='m'?1:t==='x'?0:2])});
  say(fin?'쓰는 건 왼쪽, 보낼 건 오른쪽으로 밀어 줘.':'카드를 밀어 봐. 지금도 쓰고 있는 물건일까?');fin?fish(336,300,{first:1}):fish(856,390,{first:1,rot:180});next()}
 /* 3. 끼리끼리 */
-const G={옷:['sockr','sockr','tee','teey','pants','cap'],책:['bk1','bk2','bk3','bk4','bk5'],장난감:['robot','ball','car','bear','block'],학용품:['pencil','scissors','glue','ruler','crayon'],쓰레기:['snack','tissue','banana','milk','paper']};
+const G={옷:['sockr','sockr','tee','teey','pants','cap','jacket','pajama','mitten','beanie'],책:['bk1','bk2','bk3','bk4','bk5'],장난감:['robot','ball','car','bear','block'],학용품:['pencil','scissors','glue','ruler','crayon'],쓰레기:['snack','tissue','banana','milk','paper']};
 function merge(d,done,f){
  setBg(f?'attic':'room');const cs=shuf(f?['책',...shuf(['장난감','학용품','옷','쓰레기']).slice(0,2)]:['책','장난감',...shuf(['학용품','옷','쓰레기']).slice(0,1+d)]),per=f?3:d?4:3;let ent=[];
  const cells=[];for(let r=0;r<4;r++)for(let c=0;c<9;c++){const x=70+c*128+(r%2)*28,y=92+r*140;cells.push([x,y])}
- const pos=shuf(cells);cs.forEach(c=>shuf([...new Set(G[c])]).slice(0,per).forEach(n=>{const [x,y]=pos.pop();add(c,[n],x+R()*14-7,y+R()*14-7)}));
+ const pos=shuf(cells);cs.forEach(c=>rot('g'+c,[...new Set(G[c])],per).forEach(n=>{const [x,y]=pos.pop();add(c,[n],x+R()*14-7,y+R()*14-7)}));
  function add(c,ns,x,y){const o={c,ns};const s=ns.length>1?150:112,e=o.e=E('button','it',P,{left:x,top:y,width:s,height:s,zIndex:ns.length>1?1:2});e.setAttribute('aria-label',ns.length>1?`${c} 무더기 ${ns.length}개`:NAME[ns[0]]);
   if(ns.length>1){ns.slice(-4).forEach((n,i,a)=>pic(n,e,{position:'absolute',width:92,height:92,left:[29,0,58,29][i]-(a.length<3?i?-22:22:0),top:[0,42,42,58][i],}));E('span','a',e,{right:-8,bottom:-8,background:'#f6eacb',border:'3px solid #4a3626',borderRadius:20,padding:'0 12px',fontSize:23},ns.length===per?`${c} ✓`:ns.length+'개');e.classList.add('pop')}else pic(ns[0],e);
   drag(e,{start(){say(ns.length>1?`${c} 무더기!`:`${NAME[ns[0]]}! 친구가 어디 있지?`)},end(X,Y){const q=ent.filter(p=>p!==o).map(p=>[Math.hypot(p.e.offsetLeft+p.e.offsetWidth/2-X,p.e.offsetTop+p.e.offsetHeight/2-Y),p]).sort((a,b)=>a[0]-b[0])[0];
@@ -164,10 +167,10 @@ function merge(d,done,f){
  setHelp(()=>{const c=cs.find(c=>ent.filter(o=>o.c===c).length>1);const a=ent.filter(o=>o.c===c).slice(0,2);glow(...a.map(o=>o.e));say(`반짝이는 둘은 ${c}끼리야!`)});
  say(f?'이번엔 끼리끼리! 같은 종류를 합치자.':'같은 종류끼리 끌어다 합쳐 봐!');{const b=ent.find(o=>o.c==='책');fish(b.x+46,b.y+22,{z:1})}}
 /* 4. 자리 정하기 */
-const A={bag:[1,'학교 갈 때마다 메요.'],cap:[1,'밖에 나갈 때마다 써요.'],bottle:[1,'날마다 물을 담아 가요.'],case:[0,'텅 비어서 가벼워요. 일 년에 두 번 꺼내요.'],quilt:[0,'가볍고, 겨울에만 덮어요.'],box1:[0,'가벼운 성탄절 장식이에요. 한 해에 한 번 열어요.'],books:[2,'여러 권이라 무거워요. 높으면 위험해요.'],box2:[2,'블록이 가득 차서 아주 무거워요.'],plant:[2,'흙이 들어 있어 무거워요.'],phones:[1,'날마다 음악을 들어요.'],pencil:[1,'매일 써요.'],scarf:[0,'가볍고, 겨울에만 해요.']};
+const A={case:[0,'텅 비어서 가벼워요. 일 년에 두 번 꺼내요.'],quilt:[0,'가볍고, 겨울에만 덮어요.'],box1:[0,'가벼운 성탄절 장식이에요. 한 해에 한 번 열어요.'],scarf:[0,'가볍고, 겨울에만 해요.'],mitten:[0,'눈 오는 날에만 껴요.'],beanie:[0,'추운 겨울에만 써요.'],swimring:[0,'여름 물놀이 때만 써요.'],sunhat:[0,'여름 여행 갈 때만 써요.'],hanbok:[0,'설날과 추석에만 입어요.'],mat:[0,'소풍 갈 때만 가져가요.'],bag:[1,'학교 갈 때마다 메요.'],cap:[1,'밖에 나갈 때마다 써요.'],bottle:[1,'날마다 물을 담아 가요.'],tee:[1,'자주 입는 옷이에요.'],pants:[1,'날마다 갈아입어요.'],sockr:[1,'아침마다 신어요.'],towel:[1,'씻을 때마다 써요.'],jacket:[1,'학교 갈 때 자주 입어요.'],pajama:[1,'밤마다 입어요.'],shoebag:[1,'학교에 날마다 들고 가요.'],books:[2,'여러 권이라 무거워요. 높으면 위험해요.'],box2:[2,'블록이 가득 차서 아주 무거워요.'],dumbbell:[2,'작아도 아주 무거워요.'],toolbox:[2,'쇠로 된 도구가 들어 묵직해요.'],boardgame:[2,'여러 상자를 겹쳐서 무거워요.'],album:[2,'두껍고 묵직해서 떨어지면 아파요.'],piggy:[2,'동전이 가득해서 무거워요.'],skate:[2,'바퀴가 달려 무겁고, 떨어지면 아파요.'],toybox:[2,'장난감이 가득해서 무거워요.'],water:[2,'물이 들어 아주 무거워요.']};
 function place(d,done,f){
- setBg('closet');const by=r=>shuf(Object.keys(A).filter(k=>A[k][0]===r)),few=f||!d;let ns=[0,1,2].flatMap(r=>{let a=by(r);if(r===1)a=!f&&d===2?shuf(['bag','cap','bottle']):['bag',...a.filter(x=>x!=='bag')];return a.slice(0,few?2:3)});ns=shuf(ns);
- const ord=!f&&d===2?shuf(['bag','cap','bottle']):null;const L=E('div','a p',P,{left:26,top:88,width:500,padding:'14px 24px 16px'});E('div','t',L,{fontSize:46,marginBottom:6},'탐정 쪽지');
+ setBg('closet');const few=f||!d;const per=few?2:3,sets=[0,1,2].map(r=>{const pool=Object.keys(A).filter(k=>A[k][0]===r&&k!=='bag');return r===1?['bag',...rot('a1',pool,per-1)]:rot('a'+r,pool,per)});let ns=shuf(sets.flat());
+ const ord=!f&&d===2?shuf(sets[1]):null;const L=E('div','a p',P,{left:26,top:88,width:500,padding:'14px 24px 16px'});E('div','t',L,{fontSize:46,marginBottom:6},'탐정 쪽지');
  [['맨 위 칸','가끔 쓰는 물건','#e3ebd3'],['손 닿는 칸','매일 쓰는 물건','#fbdf9d'],['맨 아래 칸','무거운 물건','#f0cdb9']].forEach(([a,b,c])=>{const r=E('div','',L,{background:c,border:'2px solid #4a3626',borderRadius:8,padding:'4px 14px',margin:'6px 0',fontSize:24});r.textContent=`${a}: ${b}`});
  if(ord)E('div','',L,{fontSize:22,marginTop:8,color:'#a94c37'},`순서 쪽지: ${NAME[ord[1]]} 왼쪽은 ${NAME[ord[0]]}, 오른쪽은 ${NAME[ord[2]]}`);
  pic('clock',P,{position:'absolute',left:420,top:80,width:92});
@@ -221,9 +224,9 @@ function pack(d,done){
  setHelp(()=>{if(q){glow(q);return say('반짝이는 옷이야!')}if(!sh)return;glow(sh);say(['왼쪽 소매를 오른쪽으로 밀어 봐!','오른쪽 소매를 왼쪽으로 밀어 봐!','아래에서 위로 밀어서 반으로 접어!','오른쪽 서랍 쪽으로 쭉 밀어 줘!'][st])});
  show();say('화살표 쪽으로 쓱 밀어서 접어 봐!')}
 /* 6. 이름표 */
-const X6=[['책',['bk1','bk2','bk5']],['양말',['sockr','sockg']],['장난감',['robot','car','bear']],['학용품',['pencil','ruler','glue']],['윗옷',['tee','teey']],['수건',['towel']],['모자',['cap']],['바지',['pants']]];
+const X6=[['책',['bk1','bk2','bk4','bk5']],['양말',['sockr','sockg']],['장난감',['robot','car','bear','block','ball']],['학용품',['pencil','ruler','glue','scissors','tape','crayon']],['윗옷',['tee','teey','jacket']],['수건',['towel']],['모자',['cap','beanie','sunhat']],['바지',['pants']]];
 function label(d,done,f){
- setBg('shelf');const m=f?4:[5,6,8][d],cs=shuf(X6).slice(0,m),top=Math.ceil(m/2),cw=[0,0,270,270,250][top]||250,rounds=f?3:[4,6,8][d];let sel=null;
+ setBg('shelf');const m=f?4:[5,6,8][d],cs=shuf(X6).slice(0,m).map(([c,l])=>[c,rot('x'+c,l,3)]),top=Math.ceil(m/2),cw=[0,0,270,270,250][top]||250,rounds=f?3:[4,6,8][d];let sel=null;
  const spot=i=>{const r=i<top?0:1,n=r?m-top:top,c=r?i-top:i;return [640-n*150+c*300+30,(r?597:347)]};
  const bx=cs.map(([n,ns],i)=>{const [x,y]=spot(i),e=E('button','it crate',P,{left:x,top:y-214,width:240,height:214,zIndex:3,cursor:'pointer'});e.setAttribute('aria-label','상자');const o={n,ns,e,lab:false};o.in=E('div','',e);ns.forEach((k,j)=>pic(k,o.in,{position:'absolute',left:120-ns.length*34+j*68-16,top:-6,width:100,height:100}));o.c=pic('crate',e,{position:'absolute',left:0,top:70,width:240,height:144});o.t=E('span','a',e,{left:'50%',top:134,translate:'-50% 0',background:'#fbf3dc',border:'3px solid #4a3626',borderRadius:8,padding:'2px 18px 4px',fontSize:27,whiteSpace:'nowrap'});o.t.hidden=true;e.onclick=()=>tapBox(o);return o});
  let phase=0,q=null,left=m;const lx=shuf(cs.map(c=>c[0]));let px=170;const tg=lx.map((n,i)=>{const e=E('button','tag',P,{left:px,top:622,zIndex:6},n),o={n,e,x:px,y:622};px+=e.offsetWidth+16;drag(e,{start(){pk(null)},move(x,y){bx.forEach(b=>b.e.classList.toggle('over',!b.lab&&inside(b.e,x,y)))},end(x,y){bx.forEach(b=>b.e.classList.remove('over'));const b=bx.find(b=>inside(b.e,x,y));b?stick(o,b):go(e,o.x,o.y)},tap(){pk(sel===o?null:o);if(sel)say(`'${n}' 이름표를 붙일 상자를 톡!`)}});return o});
